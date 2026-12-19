@@ -1,0 +1,26 @@
+{
+  "name": "student-management-system",
+  "version": "1.0.0",
+  "description": "A Student Management System built with Node.js, Express, EJS and SQLite.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "keywords": [
+    "student",
+    "crud",
+    "express",
+    "sqlite",
+    "ejs"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
+  },
+  "allowScripts": {
+    "better-sqlite3@13.2.0": true
+  }
+}

@@ -1,0 +1,7 @@
+<%- include('partials/header') %>
+
+<a href="/students/<%= student.id %>" class="back-link"><%- include('partials/icon', { name: 'arrowLeft' }) %> Back to details</a>
+
+<%- include('partials/student-form', { student: student }) %>
+
+<%- include('partials/footer') %>

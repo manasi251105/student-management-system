@@ -1,0 +1,36 @@
+<%- include('partials/header') %>
+
+<section class="card">
+  <div class="card-header">
+    <h2>Student Records <span class="count-pill"><%= students.length %></span></h2>
+
+    <form action="/students" method="GET" class="search-form">
+      <%- include('partials/icon', { name: 'search' }) %>
+      <input type="text" name="search" placeholder="Search by name or email..." value="<%= searchText %>">
+      <button type="submit" class="btn btn-primary btn-small">Search</button>
+
+      <% if (searchText) { %>
+        <a href="/students" class="btn btn-light btn-small">Clear</a>
+      <% } %>
+    </form>
+  </div>
+
+  <% if (students.length === 0) { %>
+    <div class="empty-state">
+      <%- include('partials/icon', { name: 'users' }) %>
+
+      <% if (searchText) { %>
+        <h3>No results for "<%= searchText %>"</h3>
+        <p>Try a different name or email.</p>
+      <% } else { %>
+        <h3>No students yet</h3>
+        <p>Click "Add Student" to create your first record.</p>
+        <a href="/students/add" class="btn btn-primary">Add Student</a>
+      <% } %>
+    </div>
+  <% } else { %>
+    <%- include('partials/student-rows', { students: students }) %>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,20 @@
+    </main>
+  </div>
+</div>
+
+<!-- Delete confirmation popup (used by script.js) -->
+<div class="modal-backdrop" id="deleteModal" hidden>
+  <div class="modal">
+    <div class="modal-icon"><%- include('icon', { name: 'trash' }) %></div>
+    <h3>Delete this student?</h3>
+    <p id="deleteModalText">This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn btn-light" id="cancelDeleteButton">Cancel</button>
+      <button class="btn btn-danger" id="confirmDeleteButton">Yes, Delete</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/script.js"></script>
+</body>
+</html>

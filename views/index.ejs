@@ -1,0 +1,55 @@
+<%- include('partials/header') %>
+
+<section class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon purple"><%- include('partials/icon', { name: 'users' }) %></div>
+    <div>
+      <p class="stat-label">Total Students</p>
+      <h2 class="stat-number"><%= stats.totalStudents %></h2>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon pink"><%- include('partials/icon', { name: 'book' }) %></div>
+    <div>
+      <p class="stat-label">Courses</p>
+      <h2 class="stat-number"><%= stats.totalCourses %></h2>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon violet"><%- include('partials/icon', { name: 'building' }) %></div>
+    <div>
+      <p class="stat-label">Colleges</p>
+      <h2 class="stat-number"><%= stats.totalColleges %></h2>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon rose"><%- include('partials/icon', { name: 'calendar' }) %></div>
+    <div>
+      <p class="stat-label">Added Today</p>
+      <h2 class="stat-number"><%= stats.addedToday %></h2>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <h2>Recently Added Students</h2>
+    <a href="/students" class="link">View all</a>
+  </div>
+
+  <% if (recentStudents.length === 0) { %>
+    <div class="empty-state">
+      <%- include('partials/icon', { name: 'users' }) %>
+      <h3>No students yet</h3>
+      <p>Click "Add Student" to create your first record.</p>
+      <a href="/students/add" class="btn btn-primary">Add Student</a>
+    </div>
+  <% } else { %>
+    <%- include('partials/student-rows', { students: recentStudents }) %>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

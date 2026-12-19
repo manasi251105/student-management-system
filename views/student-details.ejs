@@ -1,0 +1,76 @@
+<%- include('partials/header') %>
+
+<a href="/students" class="back-link">
+  <%- include('partials/icon', { name: 'arrowLeft' }) %>
+  Back to students
+</a>
+
+<section class="card details-card">
+  <div class="details-top">
+    <span class="avatar avatar-large">
+      <%= student.full_name.charAt(0).toUpperCase() %>
+    </span>
+
+    <div>
+      <h2><%= student.full_name %></h2>
+      <p class="muted">Student ID #<%= student.id %></p>
+    </div>
+
+    <div class="details-actions">
+      <a href="/students/<%= student.id %>/edit" class="btn btn-primary">
+        <%- include('partials/icon', { name: 'edit' }) %> Edit
+      </a>
+
+      <button type="button" class="btn btn-danger delete-button"
+              data-id="<%= student.id %>"
+              data-name="<%= student.full_name %>"
+              data-redirect="/students">
+        <%- include('partials/icon', { name: 'trash' }) %> Delete
+      </button>
+    </div>
+  </div>
+
+  <div class="details-grid">
+    <div class="detail-item">
+      <span class="detail-icon"><%- include('partials/icon', { name: 'mail' }) %></span>
+      <div>
+        <p class="detail-label">Email</p>
+        <p class="detail-value"><%= student.email %></p>
+      </div>
+    </div>
+
+    <div class="detail-item">
+      <span class="detail-icon"><%- include('partials/icon', { name: 'phone' }) %></span>
+      <div>
+        <p class="detail-label">Mobile Number</p>
+        <p class="detail-value"><%= student.mobile %></p>
+      </div>
+    </div>
+
+    <div class="detail-item">
+      <span class="detail-icon"><%- include('partials/icon', { name: 'book' }) %></span>
+      <div>
+        <p class="detail-label">Course</p>
+        <p class="detail-value"><%= student.course %></p>
+      </div>
+    </div>
+
+    <div class="detail-item">
+      <span class="detail-icon"><%- include('partials/icon', { name: 'building' }) %></span>
+      <div>
+        <p class="detail-label">College Name</p>
+        <p class="detail-value"><%= student.college_name %></p>
+      </div>
+    </div>
+
+    <div class="detail-item">
+      <span class="detail-icon"><%- include('partials/icon', { name: 'calendar' }) %></span>
+      <div>
+        <p class="detail-label">Created Date</p>
+        <p class="detail-value"><%= student.created_at %></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

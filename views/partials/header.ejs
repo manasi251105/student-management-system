@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= pageTitle %> | Student Management System</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-logo"><%- include('icon', { name: 'cap' }) %></span>
+      <span class="brand-text">EduManage</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="/" class="nav-link <%= activePage === 'dashboard' ? 'active' : '' %>">
+        <%- include('icon', { name: 'dashboard' }) %> Dashboard
+      </a>
+
+      <a href="/students" class="nav-link <%= activePage === 'students' ? 'active' : '' %>">
+        <%- include('icon', { name: 'users' }) %> All Students
+      </a>
+
+      <a href="/students/add" class="nav-link <%= activePage === 'add' ? 'active' : '' %>">
+        <%- include('icon', { name: 'plus' }) %> Add Student
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">Student Management System<br>v1.0</div>
+  </aside>
+
+  <div class="main">
+
+    <header class="topbar">
+      <button class="menu-button" id="menuButton" aria-label="Open menu">
+        <%- include('icon', { name: 'menu' }) %>
+      </button>
+
+      <h1 class="page-title"><%= pageTitle %></h1>
+
+      <a href="/students/add" class="btn btn-primary">
+        <%- include('icon', { name: 'plus' }) %> Add Student
+      </a>
+    </header>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <main class="content">

@@ -1,0 +1,42 @@
+<div class="table-wrapper">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Mobile</th>
+        <th>Course</th>
+        <th>College</th>
+        <th>Created</th>
+        <th class="actions-col">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% students.forEach(function (student) { %>
+        <tr id="student-row-<%= student.id %>">
+          <td>#<%= student.id %></td>
+          <td>
+            <div class="name-cell">
+              <span class="avatar"><%= student.full_name.charAt(0).toUpperCase() %></span>
+              <a href="/students/<%= student.id %>" class="name-link"><%= student.full_name %></a>
+            </div>
+          </td>
+          <td><%= student.email %></td>
+          <td><%= student.mobile %></td>
+          <td><span class="badge"><%= student.course %></span></td>
+          <td><%= student.college_name %></td>
+          <td><%= student.created_at.substring(0, 10) %></td>
+          <td class="actions-col">
+            <a href="/students/<%= student.id %>" class="icon-button view" title="View"><%- include('icon', { name: 'eye' }) %></a>
+            <a href="/students/<%= student.id %>/edit" class="icon-button edit" title="Edit"><%- include('icon', { name: 'edit' }) %></a>
+            <button type="button" class="icon-button delete delete-button"
+                    data-id="<%= student.id %>"
+                    data-name="<%= student.full_name %>"
+                    title="Delete"><%- include('icon', { name: 'trash' }) %></button>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</div>

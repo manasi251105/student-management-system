@@ -1,0 +1,7 @@
+node_modules/
+database/students.db
+database/students.db-journal
+database/students.db-wal
+database/students.db-shm
+.env
+.DS_Store
